@@ -12,10 +12,9 @@ semidefinite cost matrices as well as linear programs, and reports verified
 certificates of infeasibility and unboundedness. It is designed for
 problems of small to medium size.
 
-Sparse matrices are passed on to NPPro, which keeps them sparse from the
-version that provides ``nppro.CsrMatrix`` (older versions make a dense copy).
-NPPro still factorizes densely, so it is listed as a dense solver: its memory
-grows with the square of the number of variables.
+Sparse matrices are passed on to NPPro, which keeps them sparse but still
+factorizes densely, so it is listed as a dense solver: its memory grows with
+the square of the number of variables.
 
 **Warm-start:** this solver interface supports warm starting 🔥
 """
@@ -155,9 +154,8 @@ def nppro_solve_problem(
     tolerance by what the rounding errors of the problem allow) counts as
     found, with a warning.
 
-    NPPro is compiled by numba on first use and cached on disk: the first
-    solve after installing it takes about a minute. Call ``nppro.compile()``
-    once beforehand to move that cost out of the first solve.
+    Use NPPro 2.0 or later, which comes compiled. Earlier versions compile
+    themselves at the first solve, which takes a minute or more.
     """
     build_start_time = time.perf_counter()
     P, q, G, h, A, b, lb, ub = problem.unpack()

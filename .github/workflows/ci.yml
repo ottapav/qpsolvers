@@ -180,7 +180,7 @@ jobs:
     nppro:
         name: "NPPro / Python ${{ matrix.python-version }}"
         runs-on: ubuntu-24.04
-        timeout-minutes: 20
+        timeout-minutes: 15
         strategy:
             fail-fast: false
             matrix:
@@ -194,9 +194,9 @@ jobs:
                   python-version: ${{ matrix.python-version }}
             - name: "Install qpsolvers and test dependencies"
               run: python -m pip install '.[nppro,daqp]' 'coverage[toml]'
-            - name: "Compile NPPro and verify registration"
+            - name: "Verify NPPro registration"
               run: |
-                  python -c "import nppro, qpsolvers; nppro.compile(); assert 'nppro' in qpsolvers.available_solvers"
+                  python -c "import qpsolvers; assert 'nppro' in qpsolvers.available_solvers"
             - name: "Run regression tests and NPPro coverage"
               run: |
                   coverage run --rcfile=/dev/null --source=qpsolvers -m unittest discover -v
