@@ -133,7 +133,7 @@ def nppro_solve_problem(
        * - Name
          - Description
        * - ``max_iter``
-         - Maximum number of active-set iterations.
+         - Maximum number of Newton solves of the whole solve.
        * - ``time_limit``
          - Run time limit in seconds (zero or less: no limit).
        * - ``eps_abs``
@@ -141,21 +141,21 @@ def nppro_solve_problem(
        * - ``eps_rel``
          - Relative tolerance, sets ``tol_rel``.
        * - ``tol_primal``
-         - Tolerance on constraint violation.
+         - Tolerance on constraint violation (relative to bounds above 1).
        * - ``tol_dual``
          - Tolerance on the optimality residuals.
-       * - ``prox_rho``
-         - Weight of the proximal term for a semidefinite cost matrix.
+       * - ``predict``
+         - Predict the active set before the first iteration (default).
 
     Check out the `NPPro documentation
     <https://github.com/ottapav/nppro>`__ for all available options.
 
-    A ``SUBOPTIMAL`` status (a KKT point whose residuals miss the
-    tolerance by what the rounding errors of the problem allow) counts as
-    found, with a warning.
+    A ``SUBOPTIMAL`` status (a KKT point that misses a tolerance, usually
+    because it is below what the rounding errors of the problem allow)
+    counts as found, with a warning that says by how much.
 
-    Use NPPro 2.0 or later, which comes compiled. Earlier versions compile
-    themselves at the first solve, which takes a minute or more.
+    Use NPPro 2.2 or later: since then ``OPTIMAL`` means that the constraints
+    hold to within ``tol_primal`` as well.
     """
     build_start_time = time.perf_counter()
     P, q, G, h, A, b, lb, ub = problem.unpack()

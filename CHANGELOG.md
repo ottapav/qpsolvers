@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- NPPro: CI tests and an `nppro` installation extra (NPPro 2.0+, Python 3.12+)
+- NPPro: CI tests and an `nppro` installation extra (NPPro 2.2+, Python 3.12+)
 - NPPro: pass sparse matrices on to nppro instead of making them dense
 
 ### Changed
